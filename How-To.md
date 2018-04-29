@@ -47,4 +47,6 @@ Really easy, these are two examples, one without mergedpolicy and one with.
 
 `Get-ECSLocalGPOUserRightAssignment -MergedPolicy`
 
+The output looks like this:
+![](https://github.com/ericcsinger/ECS.LocalGPO/blob/master/Wiki%20Items/Pictures/Get-ECSLocalGPOUserRightAssignment%20results.png)
 
