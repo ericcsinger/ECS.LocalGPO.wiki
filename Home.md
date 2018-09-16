@@ -1,52 +1,36 @@
-# User Right Assignments:
-In order to modify the local user right assignments, I needed to write a Powershell code wrapped around secedit.exe.  The way to work with secedit is pretty straightforward.  You utilize secedit to export a config file.  That config file is really just a text file with a list of user rights in a non-friendly name, and a list of SIDs, that are comma separated.  Essentially, these functions work by exporting the current secedit config to the temp directory.  Depending on which function is being executed, it will either simply parse the contents to provide you a friendly view of the data, or it will add / remove if you're running those specific commands.
+# Introduction:
+This Powershell module will be a collection of functions related to local group policy (GPO).  
 
-## Get-ECSLocalGPOUserRightAssignment:
-This function can be used to audit or export the current state of your local GPO user right assignments.  The export will be an object in a table format, rather than a more complex nested object.  I did this to make exports easier.  
+# How this module will be used:
+This module can be used to retrieve, add and remove local GPO security settings.
 
-### Properties of this command:
+# How the versioning works:
 
-**SIDWithOutTheAsterix:**
-Secedit, always stores the SID with a preceding astrix "*".  This property simply contains the SID without the astrix.  I figure if you need the SID, it's a little less data massaging you'll need to do.
+**Magor version:**
+I will only increment the major version if there are breaking changes in this module.
 
-**SIDWITHTheAsterix:**
-As I mentioned above, the sid by default is stored in secedit with an asterix.  This is simply to capture that raw data in an object.
+**Minor version:**
+I will only increment the minor version if there are new features.  New features could be anything from new functions, to something as small as adding a parameter.
 
-**SecEditUserRightName:**
-This is the secedit right name.  Meaning, if you were to open that secedit config file, this is the real name you would see and not the friendly user right name.  You can find the real secedit user right name, but Googling the friendly user right.
+**Revision version:**
+This will only be incremented when there are bug fixes, spelling fixes, or even performance improvements.  
 
-**UserRightDescription:**
-While I realize most probably won't be doing their analysis in Powershell, I wanted to list the description of the user right assignment.  I pulled this from Microsoft, so it's not my content.
+# How to retrieve this module:
+The easiest way to access this module is to retrieve it from the Powershell public repository.  Fire up Powershell, and run the following commands depending on which action you attempting to perform.
 
-**FriendlyUserRightName:**
-This is what you see the user right called when you open up the GUI.  For example "perform volume maintenance"
+If you only want to install this module or update this module, use the following:
 
-**FriendlySIDName:**
-I plan to change this to "identity" soon, but will keep the alias around for backwards compatibility.  That said, this is the friendly account name.  Whether it's a user or group.  If I couldn't find a name mapping, this will contain some text letting you know it may be an orphaned object.  Finally, this will identify both local objects as well ad domain object.
+**Install Module:**
+`Install-Module -Name ECS.LocalGPO`
 
-### Parameters of this function:
+**Upgrade and existing module:**
+`Update-Module -Name ECS.LocalGPO`
 
-**MergePolicy: (Optional)**
-This tells secedit to export using the mergepolicy parameter.  Microsoft defines it as 
->Merges and exports domain and local policy security settings.
+# Dependent modules:
+* ECS.WindowsGeneric
 
-Not exactly the most descriptive.  I've found that it seems to filter out local GPO settings and instead only exports GPO managed settings.  I wanted to include it though, incase someone else needed the functionality.
+# Contributions:
+Presuming someone wants to help make this module better, by all means it's appreciated.    Feel free to submit a pull request, and if everything checks out, I'll commit it, and also provide credit for your contributions.
 
-**Verbose (Optional):**
-If for some reason you want to troubleshoot what's going on.  I tried to provide very verbose output of what my function is doing as it's doing it.  It's probably a little tough to read, so feedback is always welcome.
 
-### How to execute / examples:
-
-Really easy, these are two examples, one without mergedpolicy and one with.
-
-**Non-MergedPolicy:**
-
-`Get-ECSLocalGPOUserRightAssignment`
-
-**MergedPolicy:**
-
-`Get-ECSLocalGPOUserRightAssignment -MergedPolicy`
-
-The output looks like this:
-![](https://github.com/ericcsinger/ECS.LocalGPO/blob/master/Wiki%20Items/Pictures/Get-ECSLocalGPOUserRightAssignment%20results.png)
 
