@@ -21,10 +21,13 @@ The easiest way to access this module is to retrieve it from the Powershell publ
 If you only want to install this module or update this module, use the following:
 
 **Install Module:**
-`Install-Module -Name ECS.LocalGPO`
-
+```Powershell
+Install-Module -Name ECS.LocalGPO
+```
 **Upgrade and existing module:**
-`Update-Module -Name ECS.LocalGPO`
+```Powershell
+Update-Module -Name ECS.LocalGPO
+```
 
 # Dependent modules:
 * ECS.WindowsGeneric
